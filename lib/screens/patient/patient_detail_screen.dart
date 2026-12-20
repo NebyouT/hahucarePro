@@ -13,6 +13,10 @@ import '../appointment/appointments_controller.dart';
 import 'components/patient_info_card.dart';
 import 'model/patient_argument_model.dart';
 import 'patient_detail_controller.dart';
+import 'all_patient_list_controller.dart';
+import 'package:kivicare_clinic_admin/utils/app_common.dart';
+import 'package:kivicare_clinic_admin/utils/constants.dart';
+import 'package:kivicare_clinic_admin/screens/patient_form/patient_form_screen.dart';
 
 class PatientDetailScreen extends StatelessWidget {
   PatientDetailScreen({super.key});
@@ -24,6 +28,27 @@ class PatientDetailScreen extends StatelessWidget {
     return AppScaffoldNew(
       appBartitleText: locale.value.patientDetail,
       appBarVerticalSize: Get.height * 0.12,
+      actions: [
+        if (loginUserData.value.userRole.contains(EmployeeKeyConst.vendor))
+          IconButton(
+            onPressed: () async {
+              final id = int.tryParse('${patientDetailCont.patientModel.value.id}');
+              if (id == null) return;
+              final saved = await Get.to(() => PatientFormScreen(patientId: id));
+              if (saved == true) {
+                try {
+                  final c = Get.find<AllPatientListcontroller>();
+                  c.patientPage(1);
+                  c.getPatientList();
+                } catch (e) {
+                  log('refresh patient list E: $e');
+                }
+                Get.back();
+              }
+            },
+            icon: const Icon(Icons.edit_outlined, color: white),
+          ),
+      ],
       body: AnimatedScrollView(
         children: [
           Column(

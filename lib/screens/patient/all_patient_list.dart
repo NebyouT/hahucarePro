@@ -8,6 +8,9 @@ import '../../components/loader_widget.dart';
 import '../../utils/empty_error_state_widget.dart';
 import 'all_patient_list_controller.dart';
 import 'components/patient_card.dart';
+import 'package:kivicare_clinic_admin/utils/app_common.dart';
+import 'package:kivicare_clinic_admin/utils/constants.dart';
+import 'package:kivicare_clinic_admin/screens/patient_form/patient_form_screen.dart';
 
 class AllPatientList extends StatelessWidget {
   AllPatientList({super.key});
@@ -19,6 +22,19 @@ class AllPatientList extends StatelessWidget {
     return AppScaffoldNew(
       appBartitleText: locale.value.patients,
       appBarVerticalSize: Get.height * 0.12,
+      actions: [
+        if (loginUserData.value.userRole.contains(EmployeeKeyConst.vendor))
+          IconButton(
+            onPressed: () async {
+              final saved = await Get.to(() => const PatientFormScreen());
+              if (saved == true) {
+                allPatientsCont.patientPage(1);
+                allPatientsCont.getPatientList();
+              }
+            },
+            icon: const Icon(Icons.person_add_alt_1_outlined, color: white),
+          ),
+      ],
       isLoading: allPatientsCont.isLoading,
       body: SnapHelperWidget(
         future: allPatientsCont.patientFuture.value,

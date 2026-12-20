@@ -88,6 +88,22 @@ class ClinicAdminAnalyticComponent extends StatelessWidget {
             ).expand(),
           ],
         ),
+        16.height,
+        Row(
+          children: [
+            AnalyticsCard(
+              title: 'Total Labs',
+              countText: "${homeScreenCont.dashboardData.value.data.vendorTotalLabs}".padLeft(2, "0"),
+              icon: Assets.iconsIcDoctor,
+            ).expand(),
+            16.width,
+            AnalyticsCard(
+              title: 'Total Lab Services',
+              countText: "${homeScreenCont.dashboardData.value.data.vendorTotalLabServices}".padLeft(2, "0"),
+              icon: Assets.iconsIcTotalService,
+            ).expand(),
+          ],
+        ),
       ],
     );
   }

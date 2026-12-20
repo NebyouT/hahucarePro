@@ -42,6 +42,8 @@ class DashboardData {
   num vendorTotalEarning;
   int vendorTotalDoctors;
   int vendorTotalPatient;
+  int vendorTotalLabs;
+  int vendorTotalLabServices;
   List<AppointmentData> upcomingAppointment;
   List<ClinicData> clinics;
 
@@ -87,6 +89,8 @@ class DashboardData {
     this.vendorTotalEarning = 0,
     this.vendorTotalDoctors = 0,
     this.vendorTotalPatient = 0,
+    this.vendorTotalLabs = 0,
+    this.vendorTotalLabServices = 0,
     this.upcomingAppointment = const <AppointmentData>[],
     this.clinics = const <ClinicData>[],
 
@@ -134,6 +138,8 @@ class DashboardData {
       vendorTotalEarning: json['vendor_total_earning'] is num ? json['vendor_total_earning'] : 0,
       vendorTotalDoctors: json['vendor_total_doctors'] is int ? json['vendor_total_doctors'] : 0,
       vendorTotalPatient: json['vendor_total_patient'] is int ? json['vendor_total_patient'] : 0,
+      vendorTotalLabs: json['vendor_total_labs'] is num ? (json['vendor_total_labs'] as num).toInt() : 0,
+      vendorTotalLabServices: json['vendor_total_lab_services'] is num ? (json['vendor_total_lab_services'] as num).toInt() : 0,
       upcomingAppointment: json['upcoming_appointment'] is List ? List<AppointmentData>.from(json['upcoming_appointment'].map((x) => AppointmentData.fromJson(x))) : [],
       clinics: json['clinics'] is List ? List<ClinicData>.from(json['clinics'].map((x) => ClinicData.fromJson(x))) : [],
 

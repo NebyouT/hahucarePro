@@ -129,6 +129,27 @@ class AllBedController extends GetxController {
     _applyFiltersAndSearch();
   }
 
+  Future<void> toggleMaintenance(BedMasterModel bed) async {
+    try {
+      final res = await CoreServiceApis.toggleBedMaintenance(bedId: bed.id);
+      if (res['status'] == true) {
+        final data = res['data'];
+        final raw = data is Map ? data['is_under_maintenance'] : null;
+        final newValue = raw == null ? !bed.isUnderMaintenance : (raw == true || raw == 1 || raw == '1');
+        bed.isUnderMaintenance = newValue;
+        final same = bedMasterList.firstWhereOrNull((b) => b.id == bed.id);
+        if (same != null) same.isUnderMaintenance = newValue;
+        bedMasterList.refresh();
+        filteredBedMasterList.refresh();
+        if (res['message'] is String) toast(res['message']);
+      } else {
+        toast(res['message'] is String ? res['message'] : locale.value.somethingWentWrong);
+      }
+    } catch (e) {
+      toast(e.toString());
+    }
+  }
+
   Future<void> deleteBed(String id) async {
     isLoading.value = true;
     try {

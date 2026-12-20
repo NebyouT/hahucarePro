@@ -20,6 +20,7 @@ import '../../../bed_management/bed_type/receptionist_bed_type_screen.dart';
 import '../../body_chart/body_chart_screen.dart';
 import '../../clinical_details/clinical_details_screen.dart';
 import '../../clinical_details/soap_screen.dart';
+import 'package:kivicare_clinic_admin/screens/Encounter/clinical_details/soap_notes_screen.dart';
 import '../encounter_dashboard_controller.dart';
 import '../../model/encounters_list_model.dart';
 import '../../../bed_management/components/bed_component.dart';
@@ -93,7 +94,7 @@ class MoreInfoComponent extends StatelessWidget {
           subTitle: locale.value.subjectiveObjectiveAssessmentAndPlan,
           splashColor: transparentColor,
           onTap: () {
-            Get.to(() => SOAPScreen(), arguments: encounterData);
+            Get.to(() => const SoapNotesScreen(), arguments: encounterData);
           },
           titleTextStyle: boldTextStyle(size: 14),
           leading: commonLeadingWid(imgPath: Assets.iconsIcSoap, color: appColorSecondary),

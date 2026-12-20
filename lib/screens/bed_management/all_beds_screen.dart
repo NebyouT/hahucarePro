@@ -254,6 +254,23 @@ class AllBedScreen extends StatelessWidget {
                 if (loginUserData.value.userRole.contains(EmployeeKeyConst.vendor)) ...[
                   commonDivider,
                   Row(
+                    children: [
+                      Expanded(
+                        child: Text(locale.value.underMaintenance.capitalizeEachWord(), style: secondaryTextStyle()),
+                      ),
+                      Transform.scale(
+                        scale: 0.7,
+                        alignment: Alignment.centerRight,
+                        child: Switch(
+                          value: bed.isUnderMaintenance,
+                          onChanged: (_) => allBedController.toggleMaintenance(bed),
+                          activeTrackColor: appColorSecondary,
+                          activeColor: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       IconButton(

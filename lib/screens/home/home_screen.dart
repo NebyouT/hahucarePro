@@ -28,6 +28,7 @@ import 'components/greetings_component.dart';
 import 'components/clinic_admin_analytics_component.dart';
 import 'components/home_component.dart';
 import 'components/clinics_home_component.dart';
+import 'components/top_clinics_component.dart';
 import 'components/service_home_component.dart';
 import 'home_controller.dart';
 import 'components/medicine_usage_chart_comp.dart';
@@ -189,6 +190,8 @@ class HomeScreen extends StatelessWidget {
                         },
                         child: ClinicsHomeComponent(),
                       ),
+                    if (loginUserData.value.userRole.contains(EmployeeKeyConst.vendor))
+                      const TopClinicsComponent().paddingTop(16),
                     Obx(
                       () => homeScreenController.showAddServiceComp.value
                           ? Container(

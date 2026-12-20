@@ -1,4 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:kivicare_clinic_admin/screens/staff_attendance/staff_attendance_screen.dart';
+import 'package:kivicare_clinic_admin/screens/finance/clinic_performance_screen.dart';
+import 'package:kivicare_clinic_admin/screens/patient_form/patient_form_screen.dart';
+import 'package:kivicare_clinic_admin/screens/finance/clinic_finance_screen.dart';
+import 'package:kivicare_clinic_admin/screens/staff_attendance/my_attendance_screen.dart';
+import 'package:kivicare_clinic_admin/screens/reviews/clinic_reviews_screen.dart';
+import 'package:kivicare_clinic_admin/screens/finance/appointment_overview_screen.dart';
 import 'package:get/get.dart';
 import 'package:kivicare_clinic_admin/screens/pharma/inventory/expired_medicine.dart';
 import 'package:kivicare_clinic_admin/screens/pharma/pharma_screen.dart';
@@ -217,6 +224,97 @@ class ProfileScreen extends StatelessWidget {
                   trailing: trailing,
                   padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
                 ).paddingTop(16).visible(!loginUserData.value.userRole.contains(EmployeeKeyConst.pharma) && !loginUserData.value.userRole.contains(EmployeeKeyConst.labTechnician)),
+                SettingItemWidget(
+                  decoration: boxDecorationDefault(color: context.cardColor),
+                  title: 'Staff Attendance',
+                  subTitle: 'Verify requests and view employees',
+                  splashColor: transparentColor,
+                  onTap: () {
+                    Get.to(() => const StaffAttendanceScreen());
+                  },
+                  titleTextStyle: boldTextStyle(size: 14),
+                  leading: Icon(Icons.how_to_reg_outlined, color: appColorPrimary, size: 22).circularLightPrimaryBg(),
+                  trailing: trailing,
+                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+                ).paddingTop(16).visible(loginUserData.value.userRole.contains(EmployeeKeyConst.vendor)),
+                SettingItemWidget(
+                  decoration: boxDecorationDefault(color: context.cardColor),
+                  title: 'Top Clinics & Payments',
+                  subTitle: 'Clinic ranking and payment history',
+                  splashColor: transparentColor,
+                  onTap: () {
+                    Get.to(() => const ClinicPerformanceScreen());
+                  },
+                  titleTextStyle: boldTextStyle(size: 14),
+                  leading: Icon(Icons.leaderboard_outlined, color: appColorPrimary, size: 22).circularLightPrimaryBg(),
+                  trailing: trailing,
+                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+                ).paddingTop(16).visible(loginUserData.value.userRole.contains(EmployeeKeyConst.vendor)),
+                SettingItemWidget(
+                  decoration: boxDecorationDefault(color: context.cardColor),
+                  title: 'Add Patient',
+                  subTitle: 'Register a new patient',
+                  splashColor: transparentColor,
+                  onTap: () {
+                    Get.to(() => const PatientFormScreen());
+                  },
+                  titleTextStyle: boldTextStyle(size: 14),
+                  leading: Icon(Icons.person_add_alt_1_outlined, color: appColorPrimary, size: 22).circularLightPrimaryBg(),
+                  trailing: trailing,
+                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+                ).paddingTop(16).visible(loginUserData.value.userRole.contains(EmployeeKeyConst.vendor)),
+                SettingItemWidget(
+                  decoration: boxDecorationDefault(color: context.cardColor),
+                  title: 'Clinic Finance',
+                  subTitle: 'Online and reception payments, balance with HahuCare',
+                  splashColor: transparentColor,
+                  onTap: () {
+                    Get.to(() => const ClinicFinanceScreen());
+                  },
+                  titleTextStyle: boldTextStyle(size: 14),
+                  leading: Icon(Icons.account_balance_outlined, color: appColorPrimary, size: 22).circularLightPrimaryBg(),
+                  trailing: trailing,
+                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+                ).paddingTop(16).visible(loginUserData.value.userRole.contains(EmployeeKeyConst.vendor)),
+                SettingItemWidget(
+                  decoration: boxDecorationDefault(color: context.cardColor),
+                  title: 'My Attendance',
+                  subTitle: 'Today, send attendance and my history',
+                  splashColor: transparentColor,
+                  onTap: () {
+                    Get.to(() => const MyAttendanceScreen());
+                  },
+                  titleTextStyle: boldTextStyle(size: 14),
+                  leading: Icon(Icons.fingerprint, color: appColorPrimary, size: 22).circularLightPrimaryBg(),
+                  trailing: trailing,
+                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+                ).paddingTop(16).visible(loginUserData.value.userRole.contains(EmployeeKeyConst.vendor)),
+                SettingItemWidget(
+                  decoration: boxDecorationDefault(color: context.cardColor),
+                  title: 'Reviews',
+                  subTitle: 'Patient reviews for your clinics',
+                  splashColor: transparentColor,
+                  onTap: () {
+                    Get.to(() => const ClinicReviewsScreen());
+                  },
+                  titleTextStyle: boldTextStyle(size: 14),
+                  leading: Icon(Icons.star_border_rounded, color: appColorPrimary, size: 22).circularLightPrimaryBg(),
+                  trailing: trailing,
+                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+                ).paddingTop(16).visible(loginUserData.value.userRole.contains(EmployeeKeyConst.vendor)),
+                SettingItemWidget(
+                  decoration: boxDecorationDefault(color: context.cardColor),
+                  title: 'Appointment Overview',
+                  subTitle: 'Completed appointments, paid and pending totals',
+                  splashColor: transparentColor,
+                  onTap: () {
+                    Get.to(() => const AppointmentOverviewScreen());
+                  },
+                  titleTextStyle: boldTextStyle(size: 14),
+                  leading: Icon(Icons.account_balance_wallet_outlined, color: appColorPrimary, size: 22).circularLightPrimaryBg(),
+                  trailing: trailing,
+                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+                ).paddingTop(16).visible(loginUserData.value.userRole.contains(EmployeeKeyConst.vendor)),
                 SettingItemWidget(
                   decoration: boxDecorationDefault(color: context.cardColor),
                   title: locale.value.requests,

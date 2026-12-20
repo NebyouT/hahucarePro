@@ -26,6 +26,7 @@ import 'components/doctor_info_card_widget.dart';
 import 'components/apppointment_info_card_widget.dart';
 import 'components/patient_info_card_widget.dart';
 import 'components/service_info_card_widget.dart';
+import 'reschedule/reschedule_appointment_sheet.dart';
 import 'package:kivicare_clinic_admin/screens/bed_management/components/bed_component.dart';
 
 class AppointmentDetail extends StatelessWidget {
@@ -100,6 +101,37 @@ class AppointmentDetail extends StatelessWidget {
                     ApppointmentInfoCardWidget(
                       appointmentDet: appointmentDetailCont.appintmentData.value,
                     ),
+                    if ((loginUserData.value.userRole.contains(EmployeeKeyConst.vendor) || loginUserData.value.userRole.contains(EmployeeKeyConst.receptionist)) &&
+                        [StatusConst.pending, StatusConst.confirmed, StatusConst.upcoming].contains(appointmentDetailCont.appintmentData.value.status.toLowerCase())) ...[
+                      8.height,
+                      AppButton(
+                        width: Get.width,
+                        height: 44,
+                        padding: EdgeInsets.zero,
+                        color: Colors.transparent,
+                        elevation: 0,
+                        shapeBorder: RoundedRectangleBorder(borderRadius: radius(8), side: BorderSide(color: appColorPrimary)),
+                        text: 'Reschedule',
+                        textStyle: boldTextStyle(color: appColorPrimary, size: 14),
+                        onTap: () {
+                          Get.bottomSheet(
+                            RescheduleAppointmentSheet(
+                              appointment: appointmentDetailCont.appintmentData.value,
+                              onRescheduled: () {
+                                appointmentDetailCont.init();
+                                try {
+                                  Get.find<AppointmentsController>().getAppointmentList();
+                                } catch (e) {
+                                  log('Reschedule refresh list E: $e');
+                                }
+                              },
+                            ),
+                            isScrollControlled: true,
+                            backgroundColor: Colors.transparent,
+                          );
+                        },
+                      ),
+                    ],
                     if (appointmentDetailCont.appintmentData.value.medicalReport.isNotEmpty) ...[
                       8.height,
                       medicalReportWidget(),

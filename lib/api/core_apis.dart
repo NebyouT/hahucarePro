@@ -346,6 +346,15 @@ class CoreServiceApis {
     // return AppointmentData.fromJson(await handleResponse(await buildHttpResponse("${APIEndPoints.getAppointmentDetail}?appointment_id=$appointmentId" )));
   }
 
+  static Future<BaseResponseModel> rescheduleBooking({required Map request}) async {
+    return BaseResponseModel.fromJson(await handleResponse(await buildHttpResponse(APIEndPoints.rescheduleBooking, request: request, method: HttpMethodType.POST)));
+  }
+
+  static Future<Map<String, dynamic>> toggleBedMaintenance({required int bedId}) async {
+    final res = await handleResponse(await buildHttpResponse("${APIEndPoints.bedStatus}/bed/$bedId/toggle-maintenance", method: HttpMethodType.POST));
+    return res is Map<String, dynamic> ? res : <String, dynamic>{};
+  }
+
   static Future<BaseResponseModel> updateBooking({required Map request}) async {
     return BaseResponseModel.fromJson(await handleResponse(await buildHttpResponse(APIEndPoints.bookingUpdate, request: request, method: HttpMethodType.POST)));
   }

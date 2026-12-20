@@ -35,6 +35,7 @@ class APIEndPoints {
   static const String saveBooking = 'save-booking';
   static const String savePayment = 'save-payment';
   static const String bookingUpdate = 'update-booking';
+  static const String rescheduleBooking = 'reschedule-booking';
   static const String updateStatus = 'update-status';
 
   //booking detail-api
