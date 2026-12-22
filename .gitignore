@@ -137,3 +137,8 @@ android/.gradle/
 .*-backup/
 android/build/
 *.bak
+
+# local backups and build output
+.*-backup/
+android/build/
+*.bak
