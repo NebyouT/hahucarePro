@@ -35,6 +35,7 @@ class APIEndPoints {
   static const String saveBooking = 'save-booking';
   static const String savePayment = 'save-payment';
   static const String bookingUpdate = 'update-booking';
+  static const String rescheduleBooking = 'reschedule-booking';
   static const String updateStatus = 'update-status';
 
   //booking detail-api
@@ -54,6 +55,9 @@ class APIEndPoints {
   static const String addService = 'service';
   static const String getRequestList = 'get-request-service';
   static const String saveRequestService = 'save-request-service';
+  static const String incidenceList = 'incidence-list';
+  static const String incidenceSave = 'incidence-save';
+  static const String incidenceChangeStatus = 'incidence/change-status';
   static const String getReceptionistList = 'get-receptionists';
   static const String saveReceptionist = 'save-receptionist';
 

@@ -8,7 +8,10 @@ import '../../components/cached_image_widget.dart';
 import '../../generated/assets.dart';
 import '../../main.dart';
 import '../../utils/colors.dart';
+import '../../utils/app_common.dart';
+import '../../utils/constants.dart';
 import '../Encounter/add_encounter/model/patient_model.dart';
+import '../Encounter/all_encounters_screen.dart';
 import '../appointment/appointments_controller.dart';
 import 'components/patient_info_card.dart';
 import 'model/patient_argument_model.dart';
@@ -84,6 +87,21 @@ class PatientDetailScreen extends StatelessWidget {
             trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 12, color: darkGray),
             padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
           ).paddingSymmetric(horizontal: 24),
+          SettingItemWidget(
+            title: locale.value.encounters,
+            decoration: boxDecorationDefault(),
+            splashColor: transparentColor,
+            onTap: () {
+              Get.to(
+                () => AllEncountersScreen(),
+                arguments: PatientArgumentModel(patientModel: patientDetailCont.patientModel.value, isFromPatientDetail: true),
+              );
+            },
+            titleTextStyle: boldTextStyle(size: 14),
+            leading: commonLeadingWid(imgPath: Assets.iconsIcEncounter, color: appColorSecondary),
+            trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 12, color: darkGray),
+            padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+          ).paddingSymmetric(horizontal: 24).paddingTop(16).visible(loginUserData.value.userRole.contains(EmployeeKeyConst.doctor)),
         ],
       ),
     );

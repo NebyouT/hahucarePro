@@ -11,6 +11,7 @@ import 'package:kivicare_clinic_admin/screens/Encounter/add_encounter/model/enco
 import 'package:kivicare_clinic_admin/screens/service/model/service_list_model.dart';
 
 import '../models/base_response_model.dart';
+import '../screens/doctor/incidence/incidence_model.dart';
 import '../network/network_utils.dart';
 import '../screens/Encounter/add_encounter/model/patient_model.dart';
 import '../screens/Encounter/body_chart/model/body_chart_resp.dart';
@@ -98,11 +99,13 @@ class CoreServiceApis {
     int page = 1,
     int perPage = 10,
     int? clinicId,
+    int? patientId,
     required List<EncounterElement> encounterList,
     Function(bool)? lastPageCallBack,
   }) async {
     String clinicid = clinicId != null && !clinicId.isNegative ? '&clinic_id=$clinicId' : '';
-    final encounterListRes = EncounterListRes.fromJson(await handleResponse(await buildHttpResponse("${APIEndPoints.getEncounterList}?per_page=$perPage&page=$page$clinicid", method: HttpMethodType.GET)));
+    String patientid = patientId != null && !patientId.isNegative ? '&patient_id=$patientId' : '';
+    final encounterListRes = EncounterListRes.fromJson(await handleResponse(await buildHttpResponse("${APIEndPoints.getEncounterList}?per_page=$perPage&page=$page$clinicid$patientid", method: HttpMethodType.GET)));
     if (page == 1) encounterList.clear();
     encounterList.addAll(encounterListRes.data);
     lastPageCallBack?.call(encounterListRes.data.length != perPage);
@@ -164,6 +167,45 @@ class CoreServiceApis {
     return requests.obs;
   }
 
+  /// GET incidence-list (scoped to the logged-in user; no user_id is sent on purpose)
+  static Future<IncidencePage> getIncidenceList({int page = 1, int perPage = 20}) async {
+    final res = await handleResponse(await buildHttpResponse("${APIEndPoints.incidenceList}?per_page=$perPage&page=$page"));
+    final paginator = res is Map ? res['data'] : null;
+    final rows = (paginator is Map && paginator['data'] is List) ? paginator['data'] as List : <dynamic>[];
+    final items = rows.whereType<Map>().map((e) => IncidenceData.fromJson(Map<String, dynamic>.from(e))).toList();
+    final current = paginator is Map ? (int.tryParse('${paginator['current_page']}') ?? page) : page;
+    final last = paginator is Map ? (int.tryParse('${paginator['last_page']}') ?? page) : page;
+    return IncidencePage(items: items, hasMore: current < last);
+  }
+
+  /// POST incidence-save (multipart): title, description, email, country_code, phone, optional file_url
+  static Future<bool> saveIncidence({required Map<String, dynamic> request, File? file}) async {
+    final multiPartRequest = await getMultiPartRequest(APIEndPoints.incidenceSave);
+    multiPartRequest.fields.addAll(await getMultipartFields(val: request));
+    if (file != null) {
+      multiPartRequest.files.add(await http.MultipartFile.fromPath('file_url', file.path));
+    }
+    multiPartRequest.headers.addAll(buildHeaderTokens());
+
+    bool ok = false;
+    await sendMultiPartRequest(
+      multiPartRequest,
+      onSuccess: (temp) async {
+        final body = jsonDecode(temp);
+        ok = body is Map && body['status'] == true;
+        toast(body is Map ? (body['message'] ?? '').toString() : '', print: true);
+      },
+      onError: (error) {
+        toast(error.toString(), print: true);
+      },
+    );
+    return ok;
+  }
+
+  /// POST incidence/change-status/{id} with incident_type = 2 (closed)
+  static Future<BaseResponseModel> closeIncidence({required int id}) async {
+    return BaseResponseModel.fromJson(await handleResponse(await buildHttpResponse("${APIEndPoints.incidenceChangeStatus}/$id", request: {'incident_type': 2}, method: HttpMethodType.POST)));
+  }
   static Future<void> saveRequestService({
     bool isEdit = false,
     required Map<String, dynamic> request,
@@ -348,6 +390,11 @@ class CoreServiceApis {
 
   static Future<BaseResponseModel> updateBooking({required Map request}) async {
     return BaseResponseModel.fromJson(await handleResponse(await buildHttpResponse(APIEndPoints.bookingUpdate, request: request, method: HttpMethodType.POST)));
+  }
+
+  /// POST reschedule-booking  { appointment_id, appointment_date (Y-m-d), appointment_time (H:i) }
+  static Future<BaseResponseModel> rescheduleBooking({required Map request}) async {
+    return BaseResponseModel.fromJson(await handleResponse(await buildHttpResponse(APIEndPoints.rescheduleBooking, request: request, method: HttpMethodType.POST)));
   }
 
   static Future<BaseResponseModel> updateStatus({required Map request, required int appointmentId}) async {

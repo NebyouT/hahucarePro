@@ -132,3 +132,8 @@ android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
 **/GoogleService-Info.plist
 android/.gradle/
+
+# local backups and build output
+.*-backup/
+android/build/
+*.bak

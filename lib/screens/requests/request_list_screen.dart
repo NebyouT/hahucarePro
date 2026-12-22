@@ -8,10 +8,14 @@ import '../../utils/empty_error_state_widget.dart';
 import 'components/add_request_component.dart';
 import 'components/request_card_component.dart';
 import 'request_list_screen_controller.dart';
+import '../../utils/app_common.dart';
+import '../../utils/constants.dart';
 
 class RequestListScreen extends StatelessWidget {
   RequestListScreen({super.key});
   final RequestListController reqListCont = Get.put(RequestListController());
+  // Doctors have view-only access to Request Services on the website (no add_request_service permission).
+  final bool canAddRequest = !(loginUserData.value.userRole.contains(EmployeeKeyConst.doctor) && !loginUserData.value.userRole.contains(EmployeeKeyConst.vendor));
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +24,7 @@ class RequestListScreen extends StatelessWidget {
       isLoading: reqListCont.isLoading,
       appBarVerticalSize: Get.height * 0.12,
       actions: [
+        if (canAddRequest)
         IconButton(
           onPressed: () async {
             Get.bottomSheet(AddRequestComponent());
@@ -54,11 +59,9 @@ class RequestListScreen extends StatelessWidget {
                 emptyWidget: NoDataWidget(
                   title: locale.value.noRequestsFound,
                   subTitle: locale.value.oppsNoRequestsFoundAtMomentTryAgainLater,
-                  retryText: locale.value.addRequest,
+                  retryText: canAddRequest ? locale.value.addRequest : null,
                   imageWidget: const EmptyStateWidget(),
-                  onRetry: () async {
-                    Get.bottomSheet(AddRequestComponent());
-                  },
+                  onRetry: canAddRequest ? () async { Get.bottomSheet(AddRequestComponent()); } : null,
                 ).paddingSymmetric(horizontal: 32).visible(!reqListCont.isLoading.value),
                 onSwipeRefresh: () async {
                   reqListCont.page(1);

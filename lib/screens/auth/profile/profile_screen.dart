@@ -15,6 +15,11 @@ import '../../../main.dart';
 import '../../../utils/constants.dart';
 import '../../doctor/add_doctor/add_doctor_form.dart';
 import '../../doctor/doctor_session/add_session/add_session_screen.dart';
+import '../../doctor/reviews/doctor_review_screen.dart';
+import '../../doctor/incidence/incidence_screen.dart';
+import '../../doctor/attendance/attendance_models.dart';
+import '../../doctor/attendance/attendance_screen.dart';
+import '../../doctor/booking_qr/booking_qr_screen.dart';
 import '../../doctor/doctor_session/add_session/model/doctor_session_model.dart';
 import '../../doctor/model/commission_list_model.dart';
 import '../../doctor/model/doctor_list_res.dart';
@@ -180,6 +185,57 @@ class ProfileScreen extends StatelessWidget {
                 ).paddingTop(16).visible(loginUserData.value.userRole.contains(EmployeeKeyConst.doctor)),
                 SettingItemWidget(
                   decoration: boxDecorationDefault(color: context.cardColor),
+                  title: locale.value.reviews,
+                  splashColor: transparentColor,
+                  onTap: () {
+                    Get.to(
+                      () => DoctorReviewsScreen(),
+                      arguments: Doctor(id: loginUserData.value.id, doctorId: loginUserData.value.id),
+                    );
+                  },
+                  titleTextStyle: boldTextStyle(size: 14),
+                  leading: commonLeadingWid(imgPath: Assets.iconsIcStarFilled, color: appColorPrimary).circularLightPrimaryBg(),
+                  trailing: trailing,
+                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+                ).paddingTop(16).visible(loginUserData.value.userRole.contains(EmployeeKeyConst.doctor)),
+                SettingItemWidget(
+                  decoration: boxDecorationDefault(color: context.cardColor),
+                  title: IncidenceStrings.title,
+                  splashColor: transparentColor,
+                  onTap: () {
+                    Get.to(() => const IncidenceScreen());
+                  },
+                  titleTextStyle: boldTextStyle(size: 14),
+                  leading: Icon(Icons.report_problem_outlined, size: 20, color: appColorPrimary).circularLightPrimaryBg(),
+                  trailing: trailing,
+                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+                ).paddingTop(16).visible(loginUserData.value.userRole.contains(EmployeeKeyConst.doctor)),
+                SettingItemWidget(
+                  decoration: boxDecorationDefault(color: context.cardColor),
+                  title: AttendanceStrings.title,
+                  splashColor: transparentColor,
+                  onTap: () {
+                    Get.to(() => const AttendanceScreen());
+                  },
+                  titleTextStyle: boldTextStyle(size: 14),
+                  leading: Icon(Icons.fingerprint, size: 20, color: appColorPrimary).circularLightPrimaryBg(),
+                  trailing: trailing,
+                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+                ).paddingTop(16).visible(loginUserData.value.userRole.contains(EmployeeKeyConst.doctor)),
+                SettingItemWidget(
+                  decoration: boxDecorationDefault(color: context.cardColor),
+                  title: BookingQrStrings.title,
+                  splashColor: transparentColor,
+                  onTap: () {
+                    Get.to(() => const BookingQrScreen());
+                  },
+                  titleTextStyle: boldTextStyle(size: 14),
+                  leading: Icon(Icons.qr_code_2, size: 20, color: appColorPrimary).circularLightPrimaryBg(),
+                  trailing: trailing,
+                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
+                ).paddingTop(16).visible(loginUserData.value.userRole.contains(EmployeeKeyConst.doctor)),
+                SettingItemWidget(
+                  decoration: boxDecorationDefault(color: context.cardColor),
                   title: locale.value.doctors,
                   subTitle: locale.value.manageDoctors,
                   splashColor: transparentColor,
@@ -229,7 +285,7 @@ class ProfileScreen extends StatelessWidget {
                   leading: commonLeadingWid(imgPath: Assets.iconsIcRequest, color: appColorPrimary).circularLightPrimaryBg(),
                   trailing: trailing,
                   padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
-                ).paddingTop(16).visible(loginUserData.value.userRole.contains(EmployeeKeyConst.vendor)),
+                ).paddingTop(16).visible(loginUserData.value.userRole.contains(EmployeeKeyConst.vendor) || loginUserData.value.userRole.contains(EmployeeKeyConst.doctor)),
                 SettingItemWidget(
                   decoration: boxDecorationDefault(color: context.cardColor),
                   title: locale.value.receptionists,

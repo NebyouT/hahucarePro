@@ -9,6 +9,7 @@ import '../../models/base_response_model.dart';
 import '../../utils/app_common.dart';
 import '../../utils/constants.dart';
 import 'model/encounters_list_model.dart';
+import '../patient/model/patient_argument_model.dart';
 
 class AllEncountersController extends GetxController {
   Rx<Future<RxList<EncounterElement>>> encounterListFuture = Future(() => RxList<EncounterElement>()).obs;
@@ -16,6 +17,9 @@ class AllEncountersController extends GetxController {
   RxList<EncounterElement> encounterList = RxList();
   RxBool isLastPage = false.obs;
   RxInt page = 1.obs;
+
+  // Set when opened from Patient Detail: only this patient's encounters are listed.
+  int? patientId;
 
   RxBool isSearchEncounterText = false.obs;
   TextEditingController searchEncouterCont = TextEditingController();
@@ -31,6 +35,15 @@ class AllEncountersController extends GetxController {
   //Delete Encounter Details
   Rx<Future<Rx<BaseResponseModel>>> deleteEncounterFuture = Future(() => BaseResponseModel().obs).obs;
   Rx<BaseResponseModel> deleteEncounterResp = BaseResponseModel().obs;
+
+  @override
+  void onInit() {
+    final args = Get.arguments;
+    if (args is PatientArgumentModel && args.isFromPatientDetail && args.patientModel.id > 0) {
+      patientId = args.patientModel.id;
+    }
+    super.onInit();
+  }
 
   @override
   void onReady() {
@@ -51,6 +64,7 @@ class AllEncountersController extends GetxController {
         page: page.value,
         encounterList: encounterList,
         clinicId: loginUserData.value.userRole.contains(EmployeeKeyConst.doctor) ? selectedAppClinic.value.id : null,
+        patientId: patientId,
         // search: searchEncouterCont.text.trim(),
         lastPageCallBack: (p0) {
           isLastPage(p0);

@@ -21,6 +21,7 @@ import '../Encounter/encounter_dashboard/encounter_dashboard.dart';
 import '../Encounter/medical_Report/components/common_file_placeholders.dart';
 import '../Encounter/model/encounters_list_model.dart';
 import 'appointment_detail_controller.dart';
+import 'components/reschedule_appointment_sheet.dart';
 import 'components/appointment_detail_applied_tax_list_bottom_sheet.dart';
 import 'components/doctor_info_card_widget.dart';
 import 'components/apppointment_info_card_widget.dart';
@@ -65,6 +66,37 @@ class AppointmentDetail extends StatelessWidget {
                   padding: EdgeInsets.only(bottom: showBtns.obs.value ? 64 : 16),
                   children: [
                     16.height,
+                    if (loginUserData.value.userRole.contains(EmployeeKeyConst.doctor) &&
+                        (appointmentDetailCont.appintmentData.value.status == StatusConst.pending ||
+                            appointmentDetailCont.appintmentData.value.status == StatusConst.confirmed))
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: AppButton(
+                          width: Get.width,
+                          height: 44,
+                          padding: EdgeInsets.zero,
+                          color: appColorPrimary,
+                          shapeBorder: RoundedRectangleBorder(borderRadius: radius(defaultAppButtonRadius / 2)),
+                          text: RescheduleStrings.reschedule,
+                          textStyle: appButtonPrimaryColorText.copyWith(color: white),
+                          onTap: () {
+                            Get.bottomSheet(
+                              RescheduleAppointmentSheet(
+                                appointment: appointmentDetailCont.appintmentData.value,
+                                onRescheduled: () {
+                                  appointmentDetailCont.init();
+                                  try {
+                                    Get.find<AppointmentsController>().getAppointmentList();
+                                  } catch (e) {
+                                    log('Reschedule refresh E: $e');
+                                  }
+                                },
+                              ),
+                              isScrollControlled: true,
+                            );
+                          },
+                        ),
+                      ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -420,6 +452,19 @@ class AppointmentDetail extends StatelessWidget {
               } else {
                 return Row(
                   children: [
+                    if (loginUserData.value.userRole.contains(EmployeeKeyConst.doctor) && appointmentDetailCont.appintmentData.value.status == StatusConst.confirmed) ...[
+                      AppButton(
+                        width: Get.width,
+                        height: 48,
+                        padding: EdgeInsets.zero,
+                        color: Colors.red,
+                        shapeBorder: RoundedRectangleBorder(borderRadius: radius(defaultAppButtonRadius / 2)),
+                        text: locale.value.cancel,
+                        textStyle: appButtonPrimaryColorText.copyWith(color: white),
+                        onTap: () => openCancelDialogForDoctor(context),
+                      ).expand(),
+                      SizedBox(width: 12),
+                    ],
                     AppButton(
                       width: Get.width,
                       height: 48,
@@ -469,6 +514,30 @@ class AppointmentDetail extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  void openCancelDialogForDoctor(BuildContext context) {
+    Get.bottomSheet(
+      isScrollControlled: true,
+      Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+        child: CancellationsBookingChargeDialog(
+          appointmentData: appointmentDetailCont.appintmentData.value,
+          isDurationMode: checkTimeDifference(inputDateTime: DateTime.parse(appointmentDetailCont.appintmentData.value.appointmentDate.validate())),
+          loaderOnOFF: (p0) {
+            appointmentDetailCont.isLoading(p0);
+          },
+          onBookingCancelled: () {
+            appointmentDetailCont.init();
+            try {
+              Get.find<AppointmentsController>().getAppointmentList();
+            } catch (e) {
+              log('Cancel refresh E: $e');
+            }
+          },
+        ),
+      ),
     );
   }
 

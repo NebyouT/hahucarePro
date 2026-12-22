@@ -48,21 +48,30 @@ class DoctorReviewsScreen extends StatelessWidget {
                 },
               ).paddingSymmetric(horizontal: 16).visible(!doctorsReviewsCont.isLoading.value);
             } else {
-              return AnimatedListView(
+              return Obx(
+                () => AnimatedListView(
                 shrinkWrap: true,
                 padding: EdgeInsets.zero,
                 itemCount: doctorsReviewsCont.reviewList.length,
-                physics: const NeverScrollableScrollPhysics(),
+                physics: const AlwaysScrollableScrollPhysics(),
                 emptyWidget: NoDataWidget(
                   title: locale.value.noReviewsFoundAtAMoment,
                   subTitle: locale.value.looksLikeThereIsNoReviewsWellKeepYouPostedWhe,
                   titleTextStyle: primaryTextStyle(),
                   imageWidget: const EmptyStateWidget(),
                 ).paddingSymmetric(horizontal: 32).paddingBottom(Get.height * 0.1),
+                onSwipeRefresh: () async {
+                  doctorsReviewsCont.page(1);
+                  return doctorsReviewsCont.getReviews(showloader: false);
+                },
+                onNextPage: () async {
+                  await doctorsReviewsCont.loadNextPage();
+                },
                 itemBuilder: (context, index) {
                   return DoctorReviewCard(doctorReviewData: doctorsReviewsCont.reviewList[index]).paddingTop(index == 0 ? 0 : 16);
                 },
-              ).paddingTop(24).paddingBottom(8);
+              ).paddingTop(24).paddingBottom(8),
+              );
             }
           },
         ),

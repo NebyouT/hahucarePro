@@ -36,7 +36,7 @@ Rx<BaseLanguage> locale = LanguageEn().obs;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform).then((value) {
+  if (!kIsWeb) await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform).then((value) {
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
     PushNotificationService().initFirebaseMessaging();
     if (kReleaseMode) {

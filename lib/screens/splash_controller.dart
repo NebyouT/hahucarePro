@@ -16,6 +16,7 @@ import 'home/home_controller.dart';
 class SplashScreenController extends GetxController {
   Rx<Future<ConfigurationResponse>> appConfigsFuture = Future(() => appConfigs.value).obs;
   RxBool isLoading = false.obs;
+  RxString errorMessage = ''.obs;
 
   @override
   void onInit() {
@@ -47,7 +48,9 @@ class SplashScreenController extends GetxController {
 
   ///Get ChooseService List
   void getAppConfigurations() {
-    appConfigsFuture(AuthServiceApis.getAppConfigurations()).then((value) {
+    isLoading(true);
+    errorMessage('');
+    appConfigsFuture(AuthServiceApis.getAppConfigurations().timeout(const Duration(seconds: 20))).then((value) {
       appCurrency(value.currency);
       appConfigs(value);
 
@@ -86,6 +89,9 @@ class SplashScreenController extends GetxController {
       } else {
         Get.offAll(() => SignInScreen());
       }
+    }).catchError((e) {
+      log('SplashScreenController getAppConfigurations E: $e');
+      errorMessage(e.toString());
     }).whenComplete(() => isLoading(false));
   }
 }

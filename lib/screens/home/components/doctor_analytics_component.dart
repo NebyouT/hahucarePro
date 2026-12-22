@@ -9,6 +9,7 @@ import '../../../main.dart';
 import '../../../utils/price_widget.dart';
 import '../../dashboard/dashboard_controller.dart';
 import '../../service/all_service_list_screen.dart';
+import '../../payout/payout_history.dart';
 import '../home_controller.dart';
 import 'analytics_card.dart';
 
@@ -61,6 +62,9 @@ class DoctorAnalyticComponent extends StatelessWidget {
               countText:
                   "${leftCurrencyFormat()}${homeScreenCont.dashboardData.value.data.doctorTotalEarning.validate().toStringAsFixed(appCurrency.value.noOfDecimal).formatNumberWithComma(seperator: appCurrency.value.thousandSeparator)}${rightCurrencyFormat()}",
               icon: Assets.iconsIcRevenue,
+              onTap: () {
+                Get.to(() => PayoutHistory());
+              },
             ).expand(),
           ],
         ),

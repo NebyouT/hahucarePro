@@ -41,4 +41,32 @@ class DoctorReviewController extends GetxController {
       log("getDoctors error $e");
     }).whenComplete(() => isLoading(false));
   }
+
+  bool _isFetchingNextPage = false;
+
+  /// Loads the next page and appends it to [reviewList] without re-creating the
+  /// screen's future (which would reset the scroll position).
+  Future<void> loadNextPage() async {
+    if (isLastPage.value || _isFetchingNextPage) return;
+    _isFetchingNextPage = true;
+    isLoading(true);
+    page(page.value + 1);
+    try {
+      await CoreServiceApis.getReviewList(
+        doctorId: doctorDet.value.doctorId,
+        page: page.value,
+        reviewList: reviewList,
+        lastPageCallBack: (p0) {
+          isLastPage(p0);
+        },
+      );
+    } catch (e) {
+      page(page.value - 1);
+      log('loadNextPage error $e');
+      toast(e.toString());
+    } finally {
+      isLoading(false);
+      _isFetchingNextPage = false;
+    }
+  }
 }

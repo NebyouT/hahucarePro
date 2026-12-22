@@ -6,11 +6,29 @@ import 'package:kivicare_clinic_admin/utils/common_base.dart';
 import '../../../components/app_scaffold.dart';
 import '../../../main.dart';
 import 'soap_controller.dart';
+import '../../../utils/app_common.dart';
+import '../../../utils/constants.dart';
+import '../../doctor/speech/speak_button.dart';
+import '../../doctor/speech/dictate_button.dart';
 
 class SOAPScreen extends StatelessWidget {
   SOAPScreen({super.key});
   final SOAPController sOAPController = Get.put(SOAPController());
 
+  /// Text that the speaker button reads: only the SOAP sections that have content.
+  String _soapText() {
+    final parts = <String>[];
+    void add(String label, String text) {
+      final t = text.trim();
+      if (t.isNotEmpty) parts.add('$label. $t');
+    }
+
+    add(locale.value.subjective, sOAPController.subjectiveCont.text);
+    add(locale.value.objective, sOAPController.objectiveCont.text);
+    add(locale.value.assessment, sOAPController.assessmentCont.text);
+    add(locale.value.plan, sOAPController.planCont.text);
+    return parts.join('. ');
+  }
   @override
   Widget build(BuildContext context) {
     return AppScaffoldNew(
@@ -18,6 +36,10 @@ class SOAPScreen extends StatelessWidget {
       isBlurBackgroundinLoader: true,
       isLoading: sOAPController.isLoading,
       appBarVerticalSize: Get.height * 0.12,
+      actions: [
+        if (loginUserData.value.userRole.contains(EmployeeKeyConst.doctor))
+          SpeakButton(ownerId: 'soap', textBuilder: _soapText),
+      ],
       body: Form(
         key: sOAPController.clinicalDetailsFormKey,
         child: AnimatedScrollView(
@@ -28,7 +50,9 @@ class SOAPScreen extends StatelessWidget {
               "* ${locale.value.noteTheAcronymSoapStandsForSubjectiveObjectiv}",
               style: secondaryTextStyle(color: appColorSecondary, size: 11, fontStyle: FontStyle.italic),
             ),
-            AppTextField(
+            Stack(
+  children: [
+    AppTextField(
               title: locale.value.subjective,
               titleTextStyle: boldTextStyle(),
               textStyle: primaryTextStyle(size: 12),
@@ -43,8 +67,21 @@ class SOAPScreen extends StatelessWidget {
                 filled: true,
                 hintText: "",
               ),
-            ).paddingTop(16),
-            AppTextField(
+            ),
+    Positioned(
+      right: 6,
+      bottom: 6,
+      child: DictateButton(
+        ownerId: 'soap-subjective',
+        controller: sOAPController.subjectiveCont,
+        enabled: loginUserData.value.userRole.contains(EmployeeKeyConst.doctor) && sOAPController.encounterData.value.status,
+      ),
+    ),
+  ],
+).paddingTop(16),
+            Stack(
+  children: [
+    AppTextField(
               title: locale.value.objective,
               titleTextStyle: boldTextStyle(),
               textStyle: primaryTextStyle(size: 12),
@@ -59,8 +96,21 @@ class SOAPScreen extends StatelessWidget {
                 filled: true,
                 hintText: "",
               ),
-            ).paddingTop(16),
-            AppTextField(
+            ),
+    Positioned(
+      right: 6,
+      bottom: 6,
+      child: DictateButton(
+        ownerId: 'soap-objective',
+        controller: sOAPController.objectiveCont,
+        enabled: loginUserData.value.userRole.contains(EmployeeKeyConst.doctor) && sOAPController.encounterData.value.status,
+      ),
+    ),
+  ],
+).paddingTop(16),
+            Stack(
+  children: [
+    AppTextField(
               title: locale.value.assessment,
               titleTextStyle: boldTextStyle(),
               textStyle: primaryTextStyle(size: 12),
@@ -75,8 +125,21 @@ class SOAPScreen extends StatelessWidget {
                 filled: true,
                 hintText: "",
               ),
-            ).paddingTop(16),
-            AppTextField(
+            ),
+    Positioned(
+      right: 6,
+      bottom: 6,
+      child: DictateButton(
+        ownerId: 'soap-assessment',
+        controller: sOAPController.assessmentCont,
+        enabled: loginUserData.value.userRole.contains(EmployeeKeyConst.doctor) && sOAPController.encounterData.value.status,
+      ),
+    ),
+  ],
+).paddingTop(16),
+            Stack(
+  children: [
+    AppTextField(
               title: locale.value.plan,
               textStyle: primaryTextStyle(size: 12),
               controller: sOAPController.planCont,
@@ -90,7 +153,18 @@ class SOAPScreen extends StatelessWidget {
                 filled: true,
                 hintText: "",
               ),
-            ).paddingTop(16),
+            ),
+    Positioned(
+      right: 6,
+      bottom: 6,
+      child: DictateButton(
+        ownerId: 'soap-plan',
+        controller: sOAPController.planCont,
+        enabled: loginUserData.value.userRole.contains(EmployeeKeyConst.doctor) && sOAPController.encounterData.value.status,
+      ),
+    ),
+  ],
+).paddingTop(16),
             54.height,
           ],
         ),
